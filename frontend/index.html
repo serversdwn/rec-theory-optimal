@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Preflop Solver Viewer</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Preflop Solver Viewer</h1>
+            <p class="subtitle">GTO ranges for recreational players</p>
+        </header>
+
+        <div class="controls">
+            <div class="control-group">
+                <label for="node-select">Select Node:</label>
+                <select id="node-select">
+                    <option value="">Loading nodes...</option>
+                </select>
+            </div>
+
+            <div class="control-group">
+                <label for="action-filter">Filter by Action:</label>
+                <select id="action-filter">
+                    <option value="all">All Hands</option>
+                    <option value="fold">Fold</option>
+                    <option value="call">Call</option>
+                    <option value="raise">Raise</option>
+                </select>
+            </div>
+
+            <div class="control-group">
+                <label for="display-mode">Display Mode:</label>
+                <select id="display-mode">
+                    <option value="best">Best Action</option>
+                    <option value="frequency">Action Frequency</option>
+                    <option value="ev">Expected Value</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="node-info" id="node-info">
+            <h3>Node Information</h3>
+            <div id="node-details">
+                <p>Select a node to view details</p>
+            </div>
+        </div>
+
+        <div class="range-viewer">
+            <h3>Range Grid</h3>
+            <div id="range-grid" class="range-grid">
+                <!-- 13x13 grid will be generated here -->
+            </div>
+        </div>
+
+        <div class="hand-info" id="hand-info">
+            <h3>Hand Details</h3>
+            <div id="hand-details">
+                <p>Click a hand to view strategy</p>
+            </div>
+        </div>
+
+        <div class="legend">
+            <h4>Legend</h4>
+            <div class="legend-items">
+                <div class="legend-item">
+                    <div class="legend-color fold"></div>
+                    <span>Fold</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color call"></div>
+                    <span>Call</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color raise"></div>
+                    <span>Raise</span>
+                </div>
+            </div>
+            <p class="legend-note">Opacity indicates frequency (darker = more frequent)</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
